@@ -94,7 +94,7 @@
     var u = secili_.getBoundingClientRect().top - kayan.getBoundingClientRect().top;
     if (u < 0 || u > kayan.clientHeight - 40) kayan.scrollTop += u - kayan.clientHeight / 2;
   }
-  menuYerlestir();
+  requestAnimationFrame(menuYerlestir);   // konum okumasi karenin kendi yerlesim hesabiyla birlikte: kurulum sirasinda ayrica olcturmez
   if (document.prerendering) document.addEventListener('prerenderingchange', menuYerlestir, { once: true });   // onceden hazirlandiysa acilinca guncel konum
   if (kayan) kayan.addEventListener('scroll', function () { try { sessionStorage.setItem('rehber_menu', kayan.scrollTop); } catch (e) { /* depolama kapali */ } }, { passive: true });
 
@@ -163,10 +163,19 @@
   /* ---- Lightbox */
   /* Resmin dort ceyreginin baskin rengi: gri pikseller az, canli pikseller cok sayilir, koyu renkler parlatilir */
   var haleGozlemci = 'IntersectionObserver' in window && new IntersectionObserver(function (k) { k.forEach(function (x) { x.target.classList.toggle('hale--canli', x.isIntersecting); }); });
+  /* Yuzlerce resmi acilista tek seferde cozup olcmek uzun gorev yaratir (PSI: 340 ms): her resim tarayici bosta kalinca,
+     kucultme mumkunse ana is parcaciginin disinda (createImageBitmap) yapilir */
+  var bosta = window.requestIdleCallback || function (f) { return setTimeout(f, 30); };
   function haleVer(im) {
+    bosta(function () {
+      var p = window.createImageBitmap ? createImageBitmap(im, { resizeWidth: 12, resizeHeight: 12, resizeQuality: 'high' }) : Promise.reject();
+      p.then(function (bm) { haleHesapla(im, bm); if (bm.close) bm.close(); }, function () { haleHesapla(im, im); });
+    }, { timeout: 4000 });
+  }
+  function haleHesapla(im, kaynak) {
     var a = im.closest('a');   // <picture> arada olabilir
     var c = document.createElement('canvas'), n = 12, x, d; c.width = c.height = n;
-    try { x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, n, n); d = x.getImageData(0, 0, n, n).data; } catch (e) { return; }
+    try { x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(kaynak, 0, 0, n, n); d = x.getImageData(0, 0, n, n).data; } catch (e) { return; }
     var t = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
     for (var i = 0; i < n * n; i++) {
       var r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2], q = t[(i % n < n / 2 ? 0 : 1) + (i < n * n / 2 ? 0 : 2)], w = 4 + Math.max(r, g, b) - Math.min(r, g, b);
@@ -357,16 +366,18 @@
   /* ---- Kutular, basliklar ve tablolar ekrana girdikce belirir, soru isareti yanar. Baslangicta ekranda olanlar beklemez;
      script calismazsa ya da hareket azaltma aciksa hepsi dogrudan gorunur. */
   if (sssGovde && !azHareket && 'IntersectionObserver' in window) {
+    // Konum getBoundingClientRect ile okunmaz (betik sirasinda tum sayfayi olcturur: zorunlu reflow, PSI ~500 ms);
+    // gozlemcinin ilk bildirimindeki hazir konum kullanilir: ekranda olan hic beklemez, asagidakiler gizlenip gelince belirir.
     var kutuGozlemci = new IntersectionObserver(function (kayitlar) {
       kayitlar.forEach(function (k) {
-        if (!k.isIntersecting) return;
-        k.target.classList.remove('bekler'); kutuGozlemci.unobserve(k.target);
+        var t = k.target;
+        if (!t.hasAttribute('data-gozlendi')) {
+          t.setAttribute('data-gozlendi', '');
+          if (k.boundingClientRect.top < window.innerHeight) kutuGozlemci.unobserve(t); else t.classList.add('bekler');
+        } else if (k.isIntersecting) { t.classList.remove('bekler'); kutuGozlemci.unobserve(t); }
       });
     }, { rootMargin: '0px 0px -10% 0px' });
-    $$('.sss__kart, :scope > h2, :scope > .tablo-kap, :scope > .gorsel, :scope > .sekmeler, .adimlar > .adim', sssGovde).forEach(function (k) {
-      if (k.getBoundingClientRect().top < window.innerHeight) return;
-      k.classList.add('bekler'); kutuGozlemci.observe(k);
-    });
+    $$('.sss__kart, :scope > h2, :scope > .tablo-kap, :scope > .gorsel, :scope > .sekmeler, .adimlar > .adim', sssGovde).forEach(function (k) { kutuGozlemci.observe(k); });
   }
 
   /* ---- Item tooltip: hover ve klavye odaginda acilir, aria-describedby ile baglanir */
@@ -477,4 +488,7 @@
       var kap = el('div', 'video'); kap.appendChild(f); b.replaceWith(kap);
     });
   });
+
+  /* Kurulum bitti: renkler yerlestikten bir kare sonra makaledeki gecisler acilir (site.css html:not(.hazir)) */
+  requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('hazir'); }); });
 })();

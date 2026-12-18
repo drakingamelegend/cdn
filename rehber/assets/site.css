@@ -814,20 +814,26 @@ picture { display: contents; }
   @keyframes gecis-gir { from { opacity: 0; transform: translateY(14px); } }
 }
 
-/* ---- Gorsel yukleme: indirme bitene kadar resim yukaridan asagi parca parca cizilmez; yerinde iskelet parlar,
-   inince bir kerede belirir (site.js "yuklendi" ekler). Betik hic calismazsa resim 8 sn sonra yine gorunur. */
+/* ---- Gorsel yukleme: indirme bitene kadar resim yukaridan asagi parca parca cizilmez; yerinde sabit iskelet durur,
+   inince bir kerede belirir (site.js "yuklendi" ekler). Betik hic calismazsa resim 8 sn sonra yine gorunur.
+   Iskelet bilerek hareketsiz: yuzlerce resimde sonsuz background-position animasyonu her karede stil/boyama maliyeti (PSI). */
 @media (scripting: enabled) {
   img.yukle:not(.yuklendi) {
     object-position: -99999px 0;
-    background: linear-gradient(100deg, var(--bg-card-2) 40%, color-mix(in srgb, var(--text) 7%, var(--bg-card-2)) 50%, var(--bg-card-2) 60%) 0 0 / 300% 100%;
-    animation: iskelet 1.4s linear infinite, yukle-goster 0s 8s forwards;
+    background: linear-gradient(100deg, var(--bg-card-2) 30%, color-mix(in srgb, var(--text) 5%, var(--bg-card-2)) 50%, var(--bg-card-2) 70%);
+    animation: yukle-goster 0s 8s forwards;
   }
+  /* Kurulum (SSS renkleri vb.) bitene kadar makalede gecis yok: yoksa yuzlerce sekme/kenarlik eski renkten yenisine animasyonla gecer (PSI) */
+  html:not(.hazir) .makale__govde *, html:not(.hazir) .makale__govde *::before, html:not(.hazir) .makale__govde *::after { transition: none !important; }
 }
 img.yukle.yuklendi { animation: belir .45s cubic-bezier(.22,.61,.36,1); }
-@keyframes iskelet { from { background-position: 100% 0; } to { background-position: 0 0; } }
 @keyframes yukle-goster { to { object-position: 50% 50%; } }
 @keyframes belir { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  img.yukle:not(.yuklendi) { animation: yukle-goster 0s 8s forwards; }
-  img.yukle.yuklendi { animation: none; }
-}
+@media (prefers-reduced-motion: reduce) { img.yukle.yuklendi { animation: none; } }
+
+/* ---- Metin icindeki baglantilar yalnizca renkle ayrilmasin (erisilebilirlik): ince alt cizgi */
+.prose a:not(.btn), .sss a:not(.btn) { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-decoration-thickness: 1px; }
+.prose a:not(.btn):hover, .sss a:not(.btn):hover { text-decoration-color: currentColor; }
+
+/* Gizlenirken gecis yok (ekran disindaki yuzlerce kutu bosuna animasyon calistirmasin); "bekler" kalkinca normal stile gecisle belirir */
+.bekler, .bekler *, .bekler::before, .bekler::after, .bekler *::before, .bekler *::after { transition: none !important; }
