@@ -1,0 +1,56 @@
+/* Tasarim token'lari - TEK KAYNAK. Public site (site.css) ve yonetim paneli (admin.css) renk/olcu degerlerini
+   yalnizca buradan okur. Tum metin/zemin ciftleri WCAG AA (4,5:1) icin secildi; oranlar yorumlarda. */
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/plex-sans-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/plex-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/plex-mono-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/plex-mono-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/plex-mono-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/plex-mono-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/chakra-petch-700-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/chakra-petch-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  color-scheme: dark;
+  /* Zeminler: sicak gri tonlar. Ayrim golgeyle degil 1px cizgi ve ton farkiyla yapilir. */
+  --bg-page: #121315;
+  --bg-header: #18191c;     /* sol menu */
+  --bg-bas: #151618;        /* tablo baslik satiri */
+  --bg-card: #18191c;
+  --bg-card-2: #1f2124;     /* secili oge, imlec altindaki oge, kbd */
+  --bg-card-3: #26282c;
+  --bg-alt: #0f1012;        /* footer */
+  --border: #2b2d31;
+  --border-2: #222427;      /* tablo satirlari arasi */
+  --border-strong: #383b40;
+  --serit: color-mix(in srgb, #e4e1da 2.2%, transparent);   /* satir uzerine gelince */
+  /* Metin (oranlar --bg-card uzerinde) */
+  --text: #e4e1da;          /* basliklar, sayilar; 13,4:1 */
+  --text-body: #cfccc5;     /* govde metni; 10,9:1 */
+  --text-muted: #a3a19c;    /* 6,8:1 */
+  --text-dim: #8e8b85;      /* 5,2:1; --bg-card-2 uzerinde 4,8:1 */
+  /* Tek vurgu: soluk celik mavisi (baglanti, secili sekme, birincil buton). Bolum ve ikonlar bej-gri. */
+  --accent: #8fa8bf;        /* 7,1:1 */
+  --accent-hover: #abc0d3;
+  --on-accent: #0d1116;     /* --accent zeminindeki yazi; 7,7:1 */
+  --accent-soft: rgba(143,168,191,.12);
+  --accent-kenar: rgba(143,168,191,.4);
+  --bolum: #b9b6af;
+  --bolum-soft: rgba(185,182,175,.13);
+  --bolum-kenar: rgba(185,182,175,.3);
+  --gold: #d3b673;
+  /* Irk ve durum */
+  --karus: #e07a70;
+  --human: #93a7e6;
+  --success: #86b08f;
+  --warning: #cfa15c;
+  --danger: #d66c62;        /* 5:1 */
+  --info: #8fa8bf;
+  /* Olculer */
+  --radius-sm: 6px; --radius: 8px; --radius-lg: 10px;
+  --header-h: 60px;
+  --container: 1560px; --sidebar-w: 272px; --gap: 24px;
+  --font: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', Consolas, monospace;      /* sayi, tarih, etiket, kbd */
+  --font-baslik: 'Chakra Petch', 'IBM Plex Sans', sans-serif;
+  --gecis: 160ms cubic-bezier(.22,.61,.36,1);
+}

@@ -1,0 +1,165 @@
+/* Baslangic esyalari: oyunun envanter penceresi (601 x 617). Dokular assets/img/envanter/ (oyun arayuzu, work/Items/ui/inventory'den).
+   Pencere icindeki renkler oyun dokusuna aittir; dar ekranda pencere site.js ile olceklenir. */
+.env-sinif { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.env-sinif a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius); color: var(--text); font-weight: 600; transition: border-color var(--gecis), background var(--gecis); }
+.env-sinif a:hover { border-color: var(--accent-kenar); text-decoration: none; }
+.env-sinif a[aria-current] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-hover); }
+.env-sinif small { color: var(--text-muted); font-weight: 500; font-size: 12px; font-variant-numeric: tabular-nums; }
+
+.env-duzen { display: grid; gap: 24px; align-items: start; }
+.env-kap { width: 100%; max-width: 601px; overflow: hidden; }
+.env { position: relative; width: 601px; height: 617px; transform-origin: 0 0; user-select: none; -webkit-user-select: none; font-family: Verdana, Tahoma, sans-serif; }
+.env > * { position: absolute; margin: 0; padding: 0; box-sizing: border-box; }
+.env .env-deco { pointer-events: none; }
+/* Magic Bag: secili cantanin yuvalari; canta yuvasi (47 / 48) bossa oyundaki kilit ortusu */
+.env .env-mb2 { display: none; }
+.env[data-canta="2"] .env-mb1 { display: none; }
+.env[data-canta="2"] .env-mb2 { display: block; }
+.env .env-hide { display: none; pointer-events: none; opacity: .72; }
+.env.canta1-yok[data-canta="1"] .env-hide, .env.canta2-yok[data-canta="2"] .env-hide { display: block; }
+.env-yazi { display: flex; align-items: center; justify-content: flex-end; white-space: nowrap; overflow: hidden; font-size: 12px; color: #48c8f0; text-shadow: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000; padding-right: 2px; }
+.env-yazi--etiket { justify-content: flex-start; color: #9fd9c4; font-size: 11px; }
+.env-yazi--seviye { color: #f2f2f2; }
+.env-kar { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 46px; pointer-events: none; text-align: center; }
+.env-kar strong { font: 700 24px/1.1 Verdana, sans-serif; color: #f6d77a; text-shadow: 0 1px 0 #000, 0 0 6px #000, 0 0 2px #000; letter-spacing: .03em; }
+.env-kar span { margin-top: 4px; font: 11px/1.2 Verdana, sans-serif; color: #e8e2cf; text-shadow: 0 0 3px #000, 0 0 2px #000; }
+.env-yuva { display: block; border-radius: 2px; }
+.env-yuva img { display: block; width: 100%; height: 100%; }
+a.env-yuva:hover { box-shadow: 0 0 0 1px #ffd76a99; text-decoration: none; }
+a.env-yuva:focus-visible { outline: 0; box-shadow: 0 0 0 2px #7fd3ff; }
+.env-adet { position: absolute; left: 3px; bottom: 1px; font: 700 12px/1 Verdana, sans-serif; color: #fff; text-shadow: 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000; pointer-events: none; }
+.env-canta { border: 0; padding: 0; cursor: pointer; background: transparent no-repeat 0 0 / 100% 100%; }
+.env-canta1 { background-image: url(img/envanter/btn_bag1_normal.png); }
+.env-canta1:hover { background-image: url(img/envanter/btn_bag1_hover.png); }
+.env-canta1[aria-pressed=true] { background-image: url(img/envanter/btn_bag1_pressed.png); }
+.env-canta2 { background-image: url(img/envanter/btn_bag2_normal.png); }
+.env-canta2:hover { background-image: url(img/envanter/btn_bag2_hover.png); }
+.env-canta2[aria-pressed=true] { background-image: url(img/envanter/btn_bag2_pressed.png); }
+.env-canta:focus-visible { outline: 2px solid #7fd3ff; }
+
+/* Pencerenin yanindaki duz liste (ekran okuyucu ve arama icin de) */
+.env-liste { display: grid; gap: 18px; min-width: 0; }
+.env-liste h2 { margin-bottom: 8px; font-size: 16px; font-weight: 600; }
+.env-liste .itemgrid { margin-bottom: 0; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.env-kusan { display: grid; gap: 6px; }
+.env-kusan li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; align-items: center; }
+.env-kusan li > span { color: var(--text-muted); font-size: 13px; }
+@media (min-width: 1280px) { .env-duzen { grid-template-columns: 601px minmax(0, 1fr); } }
+
+/* Konumlar: work/css/baslangic.css ile ayni (oyunun layout.json dosyasindan uretilmis) */
+.env .e3{left:206px;top:466px;width:392px;height:148px}
+.env .e4{left:204px;top:2px;width:397px;height:465px}
+.env .e5{left:420px;top:95px;width:53px;height:53px}
+.env .e6{left:472px;top:95px;width:53px;height:53px}
+.env .e7{left:524px;top:95px;width:53px;height:53px}
+.env .e8{left:420px;top:147px;width:53px;height:53px}
+.env .e9{left:472px;top:147px;width:53px;height:53px}
+.env .e10{left:524px;top:147px;width:53px;height:53px}
+.env .e11{left:420px;top:199px;width:53px;height:53px}
+.env .e12{left:472px;top:199px;width:53px;height:53px}
+.env .e13{left:524px;top:199px;width:53px;height:53px}
+.env .e14{left:420px;top:251px;width:53px;height:53px}
+.env .e15{left:472px;top:251px;width:53px;height:53px}
+.env .e16{left:524px;top:251px;width:53px;height:53px}
+.env .e17{left:420px;top:303px;width:53px;height:53px}
+.env .e18{left:472px;top:303px;width:53px;height:53px}
+.env .e19{left:524px;top:303px;width:53px;height:53px}
+.env .e20{left:379px;top:50px;width:48px;height:16px}
+.env .e21{left:315px;top:205px;width:17px;height:17px}
+.env .e22{left:271px;top:330px;width:99px;height:18px}
+.env .e23{left:529px;top:308px;width:43px;height:43px}
+.env .e24{left:271px;top:310px;width:99px;height:18px}
+.env .e25{left:239px;top:96px;width:177px;height:205px}
+.env .e26{left:425px;top:100px;width:43px;height:43px}
+.env .e27{left:477px;top:100px;width:43px;height:43px}
+.env .e28{left:529px;top:100px;width:43px;height:43px}
+.env .e29{left:425px;top:152px;width:43px;height:43px}
+.env .e30{left:477px;top:152px;width:43px;height:43px}
+.env .e31{left:529px;top:152px;width:43px;height:43px}
+.env .e32{left:425px;top:204px;width:43px;height:43px}
+.env .e33{left:477px;top:204px;width:43px;height:43px}
+.env .e34{left:529px;top:204px;width:43px;height:43px}
+.env .e35{left:425px;top:255px;width:43px;height:43px}
+.env .e36{left:477px;top:255px;width:43px;height:43px}
+.env .e37{left:529px;top:255px;width:43px;height:43px}
+.env .e38{left:425px;top:308px;width:43px;height:43px}
+.env .e39{left:477px;top:308px;width:43px;height:43px}
+.env .e41{left:236px;top:373px;width:43px;height:43px}
+.env .e42{left:285px;top:373px;width:43px;height:43px}
+.env .e43{left:335px;top:373px;width:43px;height:43px}
+.env .e44{left:383px;top:373px;width:43px;height:43px}
+.env .e45{left:432px;top:373px;width:43px;height:43px}
+.env .e46{left:481px;top:373px;width:43px;height:43px}
+.env .e47{left:530px;top:373px;width:43px;height:43px}
+.env .e48{left:236px;top:422px;width:43px;height:43px}
+.env .e49{left:285px;top:422px;width:43px;height:43px}
+.env .e50{left:334px;top:422px;width:43px;height:43px}
+.env .e51{left:383px;top:422px;width:43px;height:43px}
+.env .e52{left:432px;top:422px;width:43px;height:43px}
+.env .e53{left:481px;top:422px;width:43px;height:43px}
+.env .e54{left:530px;top:422px;width:43px;height:43px}
+.env .e55{left:236px;top:471px;width:43px;height:43px}
+.env .e56{left:285px;top:471px;width:43px;height:43px}
+.env .e57{left:334px;top:471px;width:43px;height:43px}
+.env .e58{left:384px;top:471px;width:43px;height:43px}
+.env .e59{left:432px;top:471px;width:43px;height:43px}
+.env .e60{left:481px;top:471px;width:43px;height:43px}
+.env .e61{left:530px;top:471px;width:43px;height:43px}
+.env .e62{left:236px;top:520px;width:43px;height:43px}
+.env .e63{left:285px;top:520px;width:43px;height:43px}
+.env .e64{left:334px;top:520px;width:43px;height:43px}
+.env .e65{left:383px;top:520px;width:43px;height:43px}
+.env .e66{left:432px;top:520px;width:43px;height:43px}
+.env .e67{left:481px;top:520px;width:43px;height:43px}
+.env .e68{left:530px;top:520px;width:43px;height:43px}
+.env .e70{left:10px;top:321px;width:205px;height:140px}
+.env .e71{left:10px;top:460px;width:205px;height:116px}
+.env .e72{left:10px;top:57px;width:205px;height:125px}
+.env .e73{left:10px;top:182px;width:205px;height:139px}
+.env .e75{left:29px;top:195px;width:53px;height:53px}
+.env .e76{left:40px;top:352px;width:43px;height:43px}
+.env .e77{left:91px;top:352px;width:43px;height:43px}
+.env .e78{left:142px;top:352px;width:43px;height:43px}
+.env .e79{left:40px;top:403px;width:43px;height:43px}
+.env .e80{left:91px;top:403px;width:43px;height:43px}
+.env .e81{left:142px;top:403px;width:43px;height:43px}
+.env .e82{left:40px;top:454px;width:43px;height:43px}
+.env .e83{left:91px;top:454px;width:43px;height:43px}
+.env .e84{left:142px;top:454px;width:43px;height:43px}
+.env .e85{left:40px;top:505px;width:43px;height:43px}
+.env .e86{left:91px;top:505px;width:43px;height:43px}
+.env .e87{left:142px;top:505px;width:43px;height:43px}
+.env .e100{left:33px;top:315px;width:63px;height:30px}
+.env .e101{left:96px;top:315px;width:63px;height:30px}
+.env .e102{left:91px;top:199px;width:43px;height:43px}
+.env .e103{left:91px;top:82px;width:43px;height:43px}
+.env .e104{left:34px;top:141px;width:43px;height:43px}
+.env .e105{left:151px;top:141px;width:43px;height:43px}
+.env .e106{left:91px;top:141px;width:43px;height:43px}
+.env .e107{left:92px;top:260px;width:43px;height:43px}
+.env .e108{left:152px;top:260px;width:43px;height:43px}
+.env .e109{left:151px;top:82px;width:43px;height:43px}
+.env .e110{left:35px;top:82px;width:43px;height:43px}
+.env .e111{left:35px;top:199px;width:43px;height:43px}
+.env .e112{left:151px;top:199px;width:43px;height:43px}
+.env .e113{left:35px;top:260px;width:43px;height:43px}
+.env .e114{left:40px;top:352px;width:145px;height:197px}
+.env .e115{left:121px;top:71px;width:18px;height:18px}
+.env .e116{left:121px;top:190px;width:18px;height:18px}
+.env .e117{left:65px;top:130px;width:18px;height:18px}
+.env .e118{left:181px;top:130px;width:18px;height:18px}
+.env .e119{left:181px;top:71px;width:18px;height:18px}
+.env .e120{left:65px;top:250px;width:18px;height:18px}
+.env .e121{left:181px;top:189px;width:18px;height:18px}
+.env .e122{left:65px;top:190px;width:18px;height:18px}
+.env .e123{left:273px;top:334px;width:90px;height:13px}
+.env .e124{left:274px;top:311px;width:89px;height:18px}
+.env .e153{left:240px;top:309px;width:35px;height:21px}
+.env .e155{left:244px;top:327px;width:24px;height:27px}
+.env .e156{left:508px;top:88px;width:18px;height:18px}
+.env .e157{left:550px;top:38px;width:34px;height:33px}
+.env .e159{left:216px;top:147px;width:12px;height:159px}
+.env .e160{left:561px;top:301px;width:18px;height:18px}
+.env .e161{left:373px;top:310px;width:39px;height:37px}
+.env .e162{left:242px;top:276px;width:29px;height:29px}
+.env .e163{left:387px;top:283px;width:25px;height:22px}
